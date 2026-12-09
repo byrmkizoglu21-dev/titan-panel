@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Titan Kılıf Shop — Metaverse HUD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-wrap">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="24" height="24" fill="none">
+            <polygon points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5" stroke="#00f0ff" stroke-width="2" fill="rgba(0,240,255,0.12)"/>
+            <polyline points="5,10.5 18,18 31,10.5" stroke="#a855f7" stroke-width="1.8"/>
+            <line x1="18" y1="18" x2="18" y2="33" stroke="#00f0ff" stroke-width="1.8"/>
+            <text x="18" y="21" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="900" font-family="sans-serif">T</text>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">TITAN</div>
+          <div class="brand-sub-text">KILIF SHOP</div>
+        </div>
+      </div>
+      <button id="topRefreshBtn" class="icon-btn" title="Yenile">↻</button>
+    </div>
+
+    <div class="hud-status-stack">
+      <div class="hud-pill cyan-pill">
+        <span class="pulse-dot cyan"></span>
+        <span>METAVERSE VDS: 100.88.159.32</span>
+        <span id="statusBadge" class="badge offline">BAĞLANTI YOK</span>
+      </div>
+      <div class="hud-pill purple-pill">
+        <span class="pulse-dot purple"></span>
+        <span>BOT ENGINE:</span>
+        <span id="scanChip" class="chip">BOŞTA</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="viewContainer" class="container">
+    <!-- PANEL SEKMESİ -->
+    <section id="tab-panel" class="tab-view active">
+      <div class="sec-label">CORE METRICS</div>
+
+      <div class="hero-card">
+        <div class="hero-header-bar">
+          <span class="hud-tag">[SYSTEM REAL-TIME]</span>
+          <span class="hud-slashes">/////////</span>
+        </div>
+
+        <div class="hero-body-split">
+          <div class="hero-left">
+            <div class="hero-orders-row">
+              <span id="dashBugunSiparis" class="hero-big">0</span>
+              <span class="hero-unit">SİPARİŞ</span>
+              <span class="growth-pill">LIVE</span>
+            </div>
+
+            <div class="hero-kar-label">NET KÂR:</div>
+            <div id="dashBugunKar" class="hero-kar">0.00 ₺</div>
+          </div>
+
+          <div class="hero-right">
+            <div class="iso-chart-box">
+              <div class="iso-chart-title">7-DAY VOL: <span id="dashHaftaTop">0</span></div>
+              <svg class="iso-svg" viewBox="0 0 120 75" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="neonArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.02"/>
+                  </linearGradient>
+                </defs>
+                <g stroke="rgba(0,240,255,0.18)" stroke-width="0.7">
+                  <line x1="10" y1="15" x2="115" y2="15"/>
+                  <line x1="10" y1="32" x2="115" y2="32"/>
+                  <line x1="10" y1="49" x2="115" y2="49"/>
+                  <line x1="10" y1="66" x2="115" y2="66"/>
+                  <line x1="25" y1="10" x2="25" y2="68"/>
+                  <line x1="50" y1="10" x2="50" y2="68"/>
+                  <line x1="75" y1="10" x2="75" y2="68"/>
+                  <line x1="100" y1="10" x2="100" y2="68"/>
+                </g>
+                <polygon points="12,56 32,46 52,52 72,30 92,38 112,18 112,66 12,66" fill="url(#neonArea)"/>
+                <polyline points="12,56 32,46 52,52 72,30 92,38 112,18" fill="none" stroke="#00f0ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="32" cy="46" r="2.2" fill="#fff"/>
+                <circle cx="72" cy="30" r="2.5" fill="#00f0ff"/>
+                <circle cx="112" cy="18" r="2.8" fill="#fff"/>
+              </svg>
+              <div id="dashSpark" class="spark">▁▁▁▁▁▁▁</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANA KOMUT BUTONLARI -->
+      <div class="action-grid-3">
+        <button id="btnTara" class="act-btn act-primary">
+          <span class="btn-micro">AUTOMATED DISPATCH</span>
+          <span class="btn-main">▶ RUN BOT</span>
+          <span class="btn-sub">TARAMAYI BAŞLAT</span>
+        </button>
+        <button id="btnDurdur" class="act-btn act-danger">
+          <span class="btn-micro">HALT BOT</span>
+          <span class="btn-main">■ SUSPEND</span>
+          <span class="btn-sub">DURDUR</span>
+        </button>
+        <button id="btnYenile" class="act-btn act-neutral">
+          <span class="btn-sync-icon">↻</span>
+          <span class="btn-sub">SYNC</span>
+        </button>
+      </div>
+
+      <!-- GENEL DURUM -->
+      <div class="sec-row">
+        <span class="sec-label">GENEL DURUM</span>
+        <span class="muted-xs">(<span id="dashHedefTarih">02.09.2026</span>+)</span>
+      </div>
+      <div class="stat-grid-4">
+        <div class="stat-box cyan">
+          <div class="stat-ico">📦</div>
+          <div id="stToplam" class="stat-num">0</div>
+          <div class="stat-lbl">Toplam</div>
+        </div>
+        <div class="stat-box ok">
+          <div class="stat-ico">✔</div>
+          <div id="stTeslim" class="stat-num">0</div>
+          <div class="stat-lbl">Teslim</div>
+        </div>
+        <div class="stat-box warn">
+          <div class="stat-ico">✖</div>
+          <div id="stIptal" class="stat-num">0</div>
+          <div class="stat-lbl">İptal</div>
+        </div>
+        <div class="stat-box purple">
+          <div class="stat-ico">↩</div>
+          <div id="stIade" class="stat-num">0</div>
+          <div class="stat-lbl">İade</div>
+        </div>
+      </div>
+
+      <!-- KRİTİK KUYRUKLAR -->
+      <div class="sec-label">KRİTİK KUYRUKLAR</div>
+      <div class="menu-grid-2">
+        <button class="menu-tile tile-cyan" data-open-queue="yola">
+          <div class="tile-top">
+            <span>🚚 YOLA ÇIKANLAR</span>
+            <strong id="qYola" class="tile-badge">0</strong>
+          </div>
+          <div class="tile-bar"><span style="width: 72%"></span></div>
+        </button>
+
+        <button class="menu-tile tile-amber" data-open-queue="sorunlu">
+          <div class="tile-top">
+            <span>⚠️ SORUNLU</span>
+            <strong id="qSorunlu" class="tile-badge warn">0</strong>
+          </div>
+          <div class="tile-bar"><span style="width: 55%"></span></div>
+        </button>
+
+        <button class="menu-tile tile-gold" data-open-queue="koy">
+          <div class="tile-top">
+            <span>🏘️ KÖY / TAŞRA</span>
+            <strong id="qKoy" class="tile-badge gold">0</strong>
+          </div>
+          <div class="tile-bar"><span style="width: 48%"></span></div>
+        </button>
+
+        <button class="menu-tile tile-red" data-open-queue="iade_risk">
+          <div class="tile-top">
+            <span>🚨 İADE RİSKİ</span>
+            <strong id="qRisk" class="tile-badge err">0</strong>
+          </div>
+          <div class="tile-bar"><span style="width: 35%"></span></div>
+        </button>
+
+        <button class="menu-tile tile-purple" data-open-queue="teslim">
+          <div class="tile-top">
+            <span>🎉 TESLİM MESAJI</span>
+            <strong id="qTeslim" class="tile-badge purple">0</strong>
+          </div>
+          <div class="tile-bar"><span style="width: 62%"></span></div>
+        </button>
+
+        <button class="menu-tile tile-teal" data-open-queue="iade">
+          <div class="tile-top">
+            <span>↩️ İADELER</span>
+            <strong id="qIade" class="tile-badge teal">—</strong>
+          </div>
+          <div class="tile-bar"><span style="width: 28%"></span></div>
+        </button>
+      </div>
+
+      <!-- QUICK MODULES -->
+      <div class="sec-label">QUICK MODULES</div>
+      <div class="menu-grid-3">
+        <button id="btnGoOrders" class="mini-btn">🔎 SİPARİŞ ARA</button>
+        <button id="btnGoReports" class="mini-btn">📊 RAPORLAR</button>
+        <button id="btnExcelDownload" class="mini-btn">📁 EXCEL İNDİR</button>
+      </div>
+
+      <!-- TERMINAL TELEMETRY -->
+      <div class="terminal-card">
+        <div id="dashLastScan" class="term-line">▶ Son tarama: -</div>
+        <div id="dashSchedule" class="term-line dim">▶ Sabah: --:-- | Excel: -- | Yedek: --:--</div>
+      </div>
+    </section>
+
+    <!-- KUYRUKLAR SEKMESİ -->
+    <section id="tab-queues" class="tab-view">
+      <div class="chips-scroll" id="queueChips">
+        <button class="filter-chip active" data-q="yola">🚚 Yola Çıkan</button>
+        <button class="filter-chip" data-q="sorunlu">⚠️ Sorunlu</button>
+        <button class="filter-chip" data-q="koy">🏘️ Köy</button>
+        <button class="filter-chip" data-q="iade_risk">🚨 İade Riski</button>
+        <button class="filter-chip" data-q="teslim">🎉 Teslim</button>
+        <button class="filter-chip" data-q="iade">↩️ İade</button>
+      </div>
+      <div class="row-between mb-8">
+        <span id="queueSummary" class="muted-sm">Yükleniyor...</span>
+        <label class="check-inline">
+          <input type="checkbox" id="showDoneToggle" /> Tamamlananları göster
+        </label>
+      </div>
+      <div id="queueList" class="stack-list"></div>
+    </section>
+
+    <!-- SİPARİŞLER SEKMESİ -->
+    <section id="tab-orders" class="tab-view">
+      <div class="search-bar">
+        <input id="orderSearchInput" type="text" placeholder="Sipariş no, ad, telefon veya KP..." />
+        <button id="orderSearchBtn" class="btn btn-primary">Ara</button>
+      </div>
+      <div class="chips-scroll" id="orderStatusChips">
+        <button class="filter-chip active" data-durum="">Tümü</button>
+        <button class="filter-chip" data-durum="Kargoda">Kargoda</button>
+        <button class="filter-chip" data-durum="Dagitimda">Dağıtımda</button>
+        <button class="filter-chip" data-durum="Subede Bekliyor">Şubede</button>
+        <button class="filter-chip" data-durum="Teslim Edilemedi">Teslim Edilemedi</button>
+        <button class="filter-chip" data-durum="Teslim Edildi">Teslim</button>
+        <button class="filter-chip" data-durum="Iade">İade</button>
+        <button class="filter-chip" data-durum="Iptal">İptal</button>
+      </div>
+      <div id="ordersList" class="stack-list"></div>
+    </section>
+
+    <!-- RAPORLAR SEKMESİ -->
+    <section id="tab-reports" class="tab-view">
+      <div class="seg-bar" id="reportSegs">
+        <button class="seg-btn active" data-donem="bugun">Bugün</button>
+        <button class="seg-btn" data-donem="hafta">7 Gün</button>
+        <button class="seg-btn" data-donem="ay">30 Gün</button>
+        <button class="seg-btn" data-donem="tum">Genel</button>
+      </div>
+      <div id="reportCard" class="card">
+        <div class="muted-sm">Rapor yükleniyor...</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Son 14 Gün Trendi</div>
+        <div id="chartBars" class="bars-box"></div>
+      </div>
+    </section>
+
+    <!-- AYARLAR SEKMESİ -->
+    <section id="tab-settings" class="tab-view">
+      <div class="card">
+        <div class="card-title">Sunucu &amp; API Bağlantısı</div>
+        <label for="baseUrlInput">Tailscale Sunucu Adresi</label>
+        <input id="baseUrlInput" type="text" placeholder="http://100.88.159.32:8787" />
+
+        <label for="apiKeyInput">API Anahtarı</label>
+        <input id="apiKeyInput" type="password" placeholder="API anahtarını gir" />
+
+        <div class="row">
+          <button id="saveBtn" class="btn btn-primary">Kaydet</button>
+          <button id="toggleKeyBtn" class="btn btn-secondary">Göster/Gizle</button>
+          <button id="pingBtn" class="btn btn-secondary">Ping</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Bot Sağlığı &amp; İşlemler</div>
+        <div class="row">
+          <button id="btnHealth" class="btn btn-secondary">Sağlık Yenile</button>
+          <button id="btnBackup" class="btn btn-secondary">DB Yedek Al</button>
+        </div>
+        <pre id="healthBox" class="log-box">Henüz sağlık verisi çekilmedi.</pre>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <div class="card-title">Canlı Log</div>
+          <button id="clearLogBtn" class="btn btn-ghost">Temizle</button>
+        </div>
+        <pre id="logBox" class="log-box">Hazır.</pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- SİPARİŞ DETAY MODAL -->
+  <div id="orderModal" class="modal hidden">
+    <div class="modal-sheet">
+      <div class="row-between mb-8">
+        <h3 id="modalTitle">Sipariş Detayı</h3>
+        <button id="closeModalBtn" class="icon-btn">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ALT NAVİGASYON -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="panel"><span>⌂</span><small>PANEL</small></button>
+    <button class="nav-item" data-tab="queues"><span>📥</span><small>KUYRUK</small></button>
+    <button class="nav-item" data-tab="orders"><span>📦</span><small>SİPARİŞ</small></button>
+    <button class="nav-item" data-tab="reports"><span>📊</span><small>RAPOR</small></button>
+    <button class="nav-item" data-tab="settings"><span>⚙</span><small>AYARLAR</small></button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+  </html>
+  
