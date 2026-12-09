@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Titan Panel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>Titan Panel</h1>
+        <span id="statusBadge" class="badge offline">Bağlantı yok</span>
+      </div>
+      <button id="pingBtn" class="btn btn-primary">Ping Test</button>
+    </header>
+
+    <section class="card">
+      <h2>Sunucu Ayarları</h2>
+      <label for="baseUrlInput">Sunucu Adresi (Tailscale)</label>
+      <input id="baseUrlInput" type="text" placeholder="http://100.88.159.32:8787" />
+
+      <label for="apiKeyInput">API Anahtarı</label>
+      <input id="apiKeyInput" type="password" placeholder="API anahtarını gir" />
+
+      <div class="row">
+        <button id="saveBtn" class="btn btn-secondary">Kaydet</button>
+        <button id="toggleKeyBtn" class="btn btn-ghost">Göster/Gizle</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Bot &amp; Komutlar</h2>
+      <div class="row">
+        <button id="statusBtn" class="btn btn-secondary">Durum Al</button>
+        <button id="runBtn" class="btn btn-primary">Botu Çalıştır</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <h2>Çıktı / Log</h2>
+        <button id="clearLogBtn" class="btn btn-ghost">Temizle</button>
+      </div>
+      <pre id="logBox" class="log-box">Hazır. Sunucu adresi ve API anahtarını kaydedip test edebilirsin.</pre>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
