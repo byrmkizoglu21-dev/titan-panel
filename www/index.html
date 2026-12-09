@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Titan Panel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo">T</div>
+      <div>
+        <div class="brand-title">Titan Kılıf Shop</div>
+        <div class="brand-sub">
+          <span id="statusBadge" class="badge offline">Bağlantı yok</span>
+          <span id="scanChip" class="chip">Boşta</span>
+        </div>
+      </div>
+    </div>
+    <button id="topRefreshBtn" class="icon-btn" title="Yenile">↻</button>
+  </header>
+
+  <main id="viewContainer" class="container">
+    <!-- PANEL SEKMESİ -->
+    <section id="tab-panel" class="tab-view active">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <div class="muted-sm">BUGÜN</div>
+            <div class="hero-big"><span id="dashBugunSiparis">0</span> Sipariş</div>
+          </div>
+          <div class="text-right">
+            <div class="muted-sm">NET KÂR</div>
+            <div id="dashBugunKar" class="hero-kar">0.00 ₺</div>
+          </div>
+        </div>
+        <div class="spark-row">
+          <span class="muted-sm">Son 7 gün:</span>
+          <span id="dashSpark" class="spark">▁▁▁▁▁▁▁</span>
+          <span id="dashHaftaTop" class="muted-sm">(0)</span>
+        </div>
+      </div>
+
+      <div class="action-grid-3">
+        <button id="btnTara" class="act-btn act-primary">▶ Tara</button>
+        <button id="btnDurdur" class="act-btn act-danger">■ Durdur</button>
+        <button id="btnYenile" class="act-btn act-neutral">↻ Yenile</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Genel Durum (<span id="dashHedefTarih">02.09.2026</span>+)</div>
+        <div class="stat-grid-4">
+          <div class="stat-box"><div id="stToplam" class="stat-num">0</div><div class="stat-lbl">Toplam</div></div>
+          <div class="stat-box ok"><div id="stTeslim" class="stat-num">0</div><div class="stat-lbl">Teslim</div></div>
+          <div class="stat-box mut"><div id="stIptal" class="stat-num">0</div><div class="stat-lbl">İptal</div></div>
+          <div class="stat-box err"><div id="stIade" class="stat-num">0</div><div class="stat-lbl">İade</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Yapılacaklar &amp; Kuyruklar</div>
+        <div class="menu-grid-2">
+          <button class="menu-tile" data-open-queue="yola">
+            <span>🚚 Yola Çıkanlar</span>
+            <strong id="qYola" class="tile-badge">0</strong>
+          </button>
+          <button class="menu-tile" data-open-queue="sorunlu">
+            <span>⚠️ Sorunlu</span>
+            <strong id="qSorunlu" class="tile-badge warn">0</strong>
+          </button>
+          <button class="menu-tile" data-open-queue="koy">
+            <span>🏘️ Köy</span>
+            <strong id="qKoy" class="tile-badge">0</strong>
+          </button>
+          <button class="menu-tile" data-open-queue="iade_risk">
+            <span>🚨 İade Riski</span>
+            <strong id="qRisk" class="tile-badge err">0</strong>
+          </button>
+          <button class="menu-tile" data-open-queue="teslim">
+            <span>🎉 Teslim Mesajı</span>
+            <strong id="qTeslim" class="tile-badge">0</strong>
+          </button>
+          <button class="menu-tile" data-open-queue="iade">
+            <span>↩️ İade</span>
+            <strong id="qIade" class="tile-badge">—</strong>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Hızlı Araçlar</div>
+        <div class="menu-grid-3">
+          <button id="btnGoOrders" class="mini-btn">🔎 Sipariş Ara</button>
+          <button id="btnGoReports" class="mini-btn">📊 Raporlar</button>
+          <button id="btnExcelDownload" class="mini-btn">📁 Excel İndir</button>
+        </div>
+        <div id="dashSchedule" class="meta-line">Sabah: --:-- | Excel: -- | Yedek: --:--</div>
+        <div id="dashLastScan" class="meta-line">Son tarama: -</div>
+      </div>
+    </section>
+
+    <!-- KUYRUKLAR SEKMESİ -->
+    <section id="tab-queues" class="tab-view">
+      <div class="chips-scroll" id="queueChips">
+        <button class="filter-chip active" data-q="yola">🚚 Yola Çıkan</button>
+        <button class="filter-chip" data-q="sorunlu">⚠️ Sorunlu</button>
+        <button class="filter-chip" data-q="koy">🏘️ Köy</button>
+        <button class="filter-chip" data-q="iade_risk">🚨 İade Riski</button>
+        <button class="filter-chip" data-q="teslim">🎉 Teslim</button>
+        <button class="filter-chip" data-q="iade">↩️ İade</button>
+      </div>
+      <div class="row-between mb-8">
+        <span id="queueSummary" class="muted-sm">Yükleniyor...</span>
+        <label class="check-inline">
+          <input type="checkbox" id="showDoneToggle" /> Tamamlananları göster
+        </label>
+      </div>
+      <div id="queueList" class="stack-list"></div>
+    </section>
+
+    <!-- SİPARİŞLER SEKMESİ -->
+    <section id="tab-orders" class="tab-view">
+      <div class="search-bar">
+        <input id="orderSearchInput" type="text" placeholder="Sipariş no, ad, telefon veya KP..." />
+        <button id="orderSearchBtn" class="btn btn-primary">Ara</button>
+      </div>
+      <div class="chips-scroll" id="orderStatusChips">
+        <button class="filter-chip active" data-durum="">Tümü</button>
+        <button class="filter-chip" data-durum="Kargoda">Kargoda</button>
+        <button class="filter-chip" data-durum="Dagitimda">Dağıtımda</button>
+        <button class="filter-chip" data-durum="Subede Bekliyor">Şubede</button>
+        <button class="filter-chip" data-durum="Teslim Edilemedi">Teslim Edilemedi</button>
+        <button class="filter-chip" data-durum="Teslim Edildi">Teslim</button>
+        <button class="filter-chip" data-durum="Iade">İade</button>
+        <button class="filter-chip" data-durum="Iptal">İptal</button>
+      </div>
+      <div id="ordersList" class="stack-list"></div>
+    </section>
+
+    <!-- RAPORLAR SEKMESİ -->
+    <section id="tab-reports" class="tab-view">
+      <div class="seg-bar" id="reportSegs">
+        <button class="seg-btn active" data-donem="bugun">Bugün</button>
+        <button class="seg-btn" data-donem="hafta">7 Gün</button>
+        <button class="seg-btn" data-donem="ay">30 Gün</button>
+        <button class="seg-btn" data-donem="tum">Genel</button>
+      </div>
+      <div id="reportCard" class="card">
+        <div class="muted-sm">Rapor yükleniyor...</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Son 14 Gün Trendi</div>
+        <div id="chartBars" class="bars-box"></div>
+      </div>
+    </section>
+
+    <!-- AYARLAR SEKMESİ -->
+    <section id="tab-settings" class="tab-view">
+      <div class="card">
+        <div class="card-title">Sunucu &amp; API Bağlantısı</div>
+        <label for="baseUrlInput">Tailscale Sunucu Adresi</label>
+        <input id="baseUrlInput" type="text" placeholder="http://100.88.159.32:8787" />
+
+        <label for="apiKeyInput">API Anahtarı</label>
+        <input id="apiKeyInput" type="password" placeholder="API anahtarını gir" />
+
+        <div class="row">
+          <button id="saveBtn" class="btn btn-primary">Kaydet</button>
+          <button id="toggleKeyBtn" class="btn btn-secondary">Göster/Gizle</button>
+          <button id="pingBtn" class="btn btn-secondary">Ping</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Bot Sağlığı &amp; İşlemler</div>
+        <div class="row">
+          <button id="btnHealth" class="btn btn-secondary">Sağlık Yenile</button>
+          <button id="btnBackup" class="btn btn-secondary">DB Yedek Al</button>
+        </div>
+        <pre id="healthBox" class="log-box">Henüz sağlık verisi çekilmedi.</pre>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <div class="card-title">Canlı Log</div>
+          <button id="clearLogBtn" class="btn btn-ghost">Temizle</button>
+        </div>
+        <pre id="logBox" class="log-box">Hazır.</pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- SİPARİŞ DETAY MODAL -->
+  <div id="orderModal" class="modal hidden">
+    <div class="modal-sheet">
+      <div class="row-between mb-8">
+        <h3 id="modalTitle">Sipariş Detayı</h3>
+        <button id="closeModalBtn" class="icon-btn">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ALT NAVİGASYON -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="panel"><span>🏠</span><small>Panel</small></button>
+    <button class="nav-item" data-tab="queues"><span>📬</span><small>Kuyruk</small></button>
+    <button class="nav-item" data-tab="orders"><span>📦</span><small>Sipariş</small></button>
+    <button class="nav-item" data-tab="reports"><span>📊</span><small>Rapor</small></button>
+    <button class="nav-item" data-tab="settings"><span>⚙️</span><small>Ayar</small></button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+              </html>
+              
