@@ -1,0 +1,11 @@
+{
+  "name": "titan-panel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Titan Kılıf Shop mobil kontrol paneli",
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}
